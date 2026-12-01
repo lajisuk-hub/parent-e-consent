@@ -78,9 +78,15 @@ export default function Flow({ code }) {
   const doc = idx >= 0 ? docs[idx] : null;
   const progress = step === 'cover' ? 0 : step === 'base' ? 1 : idx >= 0 ? idx + 2 : n + 2;
   const prevSign = (() => {
-    for (let i = idx - 1; i >= 0; i -= 1) if (signs[docs[i].id]) return signs[docs[i].id];
+    // 이어 쓰기로 다시 열 때는 어린이집 정보(docs)가 오기 전에 한 번 그려지므로 빈 칸을 건너뛴다
+    for (let i = idx - 1; i >= 0; i -= 1) if (docs[i] && signs[docs[i].id]) return signs[docs[i].id];
     return Object.values(signs).find(Boolean) || '';
   })();
+
+  // 원장님이 그사이 문서를 꺼서 이어 쓸 장이 없어졌으면 전체 확인으로
+  useEffect(() => {
+    if (inst && typeof step === 'number' && step >= docs.length) setStep(docs.length ? 'review' : 'base');
+  }, [inst, step, docs.length]);
 
   if (err) return <div className="wrap"><div className="card center"><h2>링크를 열지 못했어요</h2><p>{err}</p></div></div>;
   if (!inst) return <div className="wrap"><div className="card center">불러오는 중…</div></div>;
