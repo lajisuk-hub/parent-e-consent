@@ -42,6 +42,12 @@ export async function POST(req) {
     if (!rec) return Response.json({ error: '어린이집 정보를 찾지 못했어요.' }, { status: 404, headers: CORS });
     if (!b.key || b.key !== rec.editKey) return Response.json({ error: '관리 링크가 맞지 않아요. 처음 받은 관리 링크로 들어와 주세요.' }, { status: 403, headers: CORS });
 
+    // 동의서 글 고치기 화면용 — 제출 목록은 안 읽는다(보관함 작업 아끼기)
+    if (b.action === 'get') {
+      const { editKey, ...rest } = rec;
+      return Response.json({ inst: rest }, { headers: CORS });
+    }
+
     if (b.action === 'admin') {
       const subs = await listSubs(b.code).catch(() => []);
       const { editKey, ...rest } = rec;

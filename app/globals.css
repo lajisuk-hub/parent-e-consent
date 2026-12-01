@@ -171,3 +171,44 @@ input:focus, textarea:focus { border-color: var(--pri2); box-shadow: 0 0 0 3px r
   .cover h1, .hero h1 { font-size: 26px; }
   .card { padding: 22px 16px; }
 }
+
+/* 원장님 동의서 고치기 화면 */
+.edpage.embed { padding-top: 6px; }
+.edhead .edbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; font-size: 14px; }
+.savest { color: var(--mute); font-size: 13px; }
+.savest.saved { color: var(--ok); font-weight: 700; }
+.savest.error { color: var(--bad); font-weight: 700; }
+.eddoc { padding: 14px 16px; margin-bottom: 10px; }
+.eddoc.off { opacity: .6; }
+.eddochead { display: flex; align-items: center; gap: 10px; }
+.edtitle { flex: 1; display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left; font-size: 16px; }
+.edno { color: var(--mute); font-weight: 800; font-size: 13px; }
+.edname { font-weight: 800; }
+.edmark { background: #fff4d6; color: #92600a; border-radius: 6px; font-size: 11.5px; font-weight: 800; padding: 1px 6px; }
+.edarrow { margin-left: auto; color: var(--mute); font-size: 12px; }
+.edtoggle { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--mute); border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap; }
+.edtoggle.on { color: var(--ok); border-color: #9ed9cf; background: #effaf7; }
+.edtoggle input { margin: 0; }
+.edbody { border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 6px; }
+.edlabel { font-size: 12px; font-weight: 800; color: var(--pri2); margin: 14px 0 4px; letter-spacing: .02em; }
+.edwrap { display: block; position: relative; }
+li .edwrap { display: inline; }
+.ed { outline: none; border: 1.5px dashed #c8d6e8; border-radius: 8px; padding: 3px 7px; margin: 2px 0; cursor: text; min-height: 1.6em; white-space: pre-wrap; transition: background .15s; }
+li .ed { display: inline; padding: 1px 5px; }
+th .ed, td .ed { display: block; border-color: transparent; padding: 2px 3px; }
+th .ed:hover, td .ed:hover { border-color: #c8d6e8; }
+.ed:hover { background: #f7faff; }
+.ed:focus { border-style: solid; border-color: var(--pri2); background: #fff; box-shadow: 0 0 0 3px rgba(44, 107, 179, .12); }
+.edwrap.changed > .ed { background: #fffbea; border-color: #f0c96a; }
+.edwrap.gone > .ed { background: #fdf0f0; border-color: #f2b8b8; min-width: 60px; display: inline-block; }
+.gonemsg { font-size: 12px; color: var(--bad); margin-left: 6px; }
+.undo { border: 0; background: none; color: #92600a; font-size: 12px; cursor: pointer; padding: 0 4px; }
+h3.ed { margin: 0; font-size: 19px; }
+.edextra { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 11px; font-size: 14.5px; resize: vertical; }
+.edfields { display: grid; gap: 6px; }
+.edf { background: var(--soft); border-radius: 10px; padding: 7px 11px; font-size: 13.5px; }
+.edfl { font-weight: 700; }
+.edfo { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.edfo span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-size: 12.5px; color: var(--mute); }
+.edconfirm { text-align: center; }
+.edconfirm .qrbox { text-align: left; }

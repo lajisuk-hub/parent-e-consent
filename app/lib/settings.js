@@ -1,4 +1,5 @@
 // 기관 설정의 기본값과 정리(서버·화면 공용)
+import { cleanCustom } from './custom';
 
 export const DEFAULT_SETTINGS = {
   center: '',
@@ -35,7 +36,7 @@ export function cleanSettings(raw = {}) {
       .slice(0, max)
       .map((r) => Object.fromEntries(keys.map((k) => [k, str(r?.[k], 120)])))
       .filter((r) => keys.some((k) => r[k]));
-  return {
+  const out = {
     center: str(raw.center, 60),
     director: str(raw.director, 30),
     phone: str(raw.phone, 30),
@@ -52,6 +53,9 @@ export function cleanSettings(raw = {}) {
     photoUses: (Array.isArray(raw.photoUses) ? raw.photoUses : []).filter((x) => ['kids', 'material', 'sns', 'contest'].includes(x)),
     off: (Array.isArray(raw.off) ? raw.off : []).map((x) => str(x, 30)).slice(0, 30),
   };
+  // 고친 글은 보낸 때만 바꾼다(설정만 고칠 땐 예전 고친 글을 그대로 둔다)
+  if (raw.custom !== undefined) out.custom = cleanCustom(raw.custom);
+  return out;
 }
 
 export const classList = (s) =>

@@ -1,3 +1,4 @@
+import { applyCustom } from './custom';
 // 동의서 15장(운영안내서 4장 「제출 서류와 동의서」와 같은 목록) — 화면과 PDF가 같은 내용을 쓴다.
 // 문서 하나 = { id, title, tag, why, basis[], blocks(inst)[], fields(inst, base)[] }
 // tag: 필수 · 선택 · 확인 · 해당자 · 조사
@@ -278,7 +279,7 @@ export const TAG_COLOR = { 필수: '#c2410c', 선택: '#2563eb', 확인: '#0f766
 // 이 기관에서 켠 문서만, 특별활동이 없으면 그 장은 뺀다
 export function activeDocs(inst) {
   const off = new Set(inst?.off || []);
-  return DOCS.filter((d) => !off.has(d.id)).filter((d) => !(d.id === 'photo' && !(inst?.photoUses || []).length));
+  return DOCS.filter((d) => !off.has(d.id)).filter((d) => !(d.id === 'photo' && !(inst?.photoUses || []).length)).map((d) => applyCustom(d, inst?.custom));
 }
 
 // 지금 보이는 칸만

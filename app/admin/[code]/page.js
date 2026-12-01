@@ -38,6 +38,7 @@ export default function Admin({ params, searchParams }) {
         <span className="pill">관리 화면</span>
         <h1 style={{ fontSize: 26 }}>{inst.center} 전자 동의서</h1>
         <p>받는 메일: {inst.email} · 최근 30일 제출 {subs.length}건</p>
+        <a className="btn soft small" href={`/edit/${code}?k=${key}`}>✏️ 동의서 내용 확인·고치기</a>
       </section>
       <div className="chips" style={{ marginBottom: 14 }}>
         {[['subs', '📬 제출 목록'], ['qr', '🔳 QR·링크'], ['set', '⚙️ 설정 고치기']].map(([k, t]) => (
