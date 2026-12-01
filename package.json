@@ -1,0 +1,19 @@
+{
+  "name": "parent-e-consent",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 4630",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.0",
+    "html2canvas": "1.4.1",
+    "jspdf": "2.5.1",
+    "next": "^14.2.33",
+    "qrcode": "1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
