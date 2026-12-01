@@ -125,8 +125,11 @@ export async function cleanupOld(days = 30) {
 }
 
 // 받을 메일은 구글·네이버만 (한메일 등은 공유 발송 서버를 막아 도착이 잘 안 됨)
+// 받을 메일: 한메일·다음·카카오 메일은 도착이 잘 안 돼서(이전 앱 경험) 받지 않는다
+export const EMAIL_MSG = '메일 주소를 확인해 주세요. 한메일(hanmail.net·daum.net)은 메일이 잘 안 들어와서 쓸 수 없어요. 네이버·구글 메일을 권해요.';
 export function okEmail(email) {
-  return /^[^@\s]+@(gmail\.com|naver\.com)$/i.test(String(email || '').trim());
+  const e = String(email || '').trim();
+  return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e) && !/@(hanmail\.net|daum\.net|kakao\.com)$/i.test(e);
 }
 
 // 부모 화면에 내보낼 때 원장 메일·editKey는 뺀다

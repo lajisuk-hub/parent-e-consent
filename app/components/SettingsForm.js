@@ -45,7 +45,7 @@ export default function SettingsForm({ initial, initialEmail = '', onSave, saveL
   async function save() {
     setMsg('');
     if (!s.center.trim()) return setMsg('어린이집 이름을 넣어 주세요.');
-    if (!/^[^@\s]+@(gmail\.com|naver\.com)$/i.test(email.trim())) return setMsg('받을 메일은 gmail.com 또는 naver.com 주소로 넣어 주세요. (다른 메일은 도착이 잘 안 돼요)');
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email.trim()) || /@(hanmail\.net|daum\.net|kakao\.com)$/i.test(email.trim())) return setMsg('메일 주소를 확인해 주세요. 한메일(hanmail.net·daum.net)은 메일이 잘 안 들어와서 쓸 수 없어요. 네이버·구글 메일을 권해요.');
     setBusy(true);
     try {
       await onSave(s, email.trim());
@@ -65,7 +65,7 @@ export default function SettingsForm({ initial, initialEmail = '', onSave, saveL
             <div className="field"><label className="flabel">원장 이름</label><input value={s.director} onChange={(e) => up('director', e.target.value)} /></div>
           </div>
           <div className="grid2">
-            <div className="field"><label className="flabel">동의서를 받을 메일<i className="req">*</i></label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="gmail 또는 naver 주소" /></div>
+            <div className="field"><label className="flabel">동의서를 받을 메일<i className="req">*</i></label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="네이버·구글 메일 (한메일 제외)" /></div>
             <div className="field"><label className="flabel">어린이집 전화</label><input value={s.phone} onChange={(e) => up('phone', e.target.value)} placeholder="000-000-0000" /></div>
           </div>
           <div className="grid2">
