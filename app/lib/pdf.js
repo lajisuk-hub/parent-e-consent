@@ -2,6 +2,9 @@
 // 화면 밖에 A4 크기(794×1123px)로 그려 html2canvas로 찍는다. 내용이 길면 그 쪽만 살짝 줄여 한 쪽에 맞춘다.
 import { visibleFields as fieldsOf, answerText } from './docs';
 const blocksOf = (doc, inst) => doc.blocks(inst);
+// 인쇄용 빈 양식(운영안내서 책 맨 뒤에 붙이는 종이 동의서, 2026-12-02) — 켜면 답·서명·날짜 없이 빈 칸으로 그린다
+let BLANK = false;
+const fieldsFor = (doc, inst, v) => (BLANK ? doc.fields(inst) : fieldsOf(doc, inst, v));
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nl = (s) => esc(s).replace(/\n/g, '<br/>');
@@ -25,12 +28,12 @@ function page(inner, { center, no, total, id, year }) {
   return `<div style="width:794px;height:1123px;background:#fff;box-sizing:border-box;font-family:${FONT};color:${C.ink};position:relative;font-size:13.5px;line-height:1.7;display:flex;flex-direction:column;overflow:hidden">
     <div style="height:6px;background:linear-gradient(90deg,${C.navy} 0%,${C.navy} 78%,${C.gold} 78%,${C.gold} 100%)"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 60px 0;font-size:11px;letter-spacing:.1em;color:${C.mute}">
-      <span><b style="color:${C.navy};letter-spacing:.02em;font-size:12px">${esc(center)}</b>&nbsp;&nbsp;·&nbsp;&nbsp;${esc(year || 2027)} 입소서류 전자 동의서</span>
+      <span><b style="color:${C.navy};letter-spacing:.02em;font-size:12px">${esc(center)}</b>&nbsp;&nbsp;·&nbsp;&nbsp;${esc(year || 2027)} 입소서류 ${BLANK ? '' : '전자 '}동의서</span>
       <span>${two(no)} <span style="color:#c5c9d3">/ ${two(total)}</span></span>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;padding:22px 60px 0">${inner}</div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin:0 60px;padding:12px 0 22px;border-top:1px solid ${C.line};font-size:10.5px;color:#a1a6b3">
-      <span>보호자가 휴대폰으로 직접 읽고 전자서명한 문서입니다</span><span>문서번호 ${esc(id || '')}</span>
+      <span>${BLANK ? '읽어 보시고 빈 칸을 채워 서명한 뒤 어린이집에 내 주세요' : '보호자가 휴대폰으로 직접 읽고 전자서명한 문서입니다'}</span><span>${BLANK ? '' : '문서번호 ' + esc(id || '')}</span>
     </div>
   </div>`;
 }
@@ -161,6 +164,7 @@ const TH0 = `background:${C.soft};border:1px solid #c9ccd3;padding:7px 10px;text
 const TD0 = `border:1px solid #c9ccd3;padding:7px 10px;vertical-align:middle`;
 const TH = TH0, TD = TD0;
 const fdate = (iso) => {
+  if (BLANK || !iso) return '20&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일';
   const d = new Date(new Date(iso).toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
   return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
 };
@@ -209,6 +213,10 @@ function formBlock(b) {
 
 // 보호자가 고른 답을 원본처럼 □ 칸으로
 function formAnswer(f, val) {
+  if (BLANK && f.type === 'rows')
+    return `<table style="width:100%;border-collapse:collapse;font-size:11.5px"><tr>${f.cols.map((c) => `<th style="${TH};padding:4px 6px">${esc(c.label)}</th>`).join('')}</tr>${Array.from({ length: Math.min(f.max || 3, 3) }, () => `<tr>${f.cols.map(() => `<td style="${TD};padding:4px 6px;height:22px"></td>`).join('')}</tr>`).join('')}</table>`;
+  if (BLANK && f.type === 'time') return '<span style="display:inline-block;min-height:22px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;분</span>';
+  if (BLANK && (f.type === 'text' || f.type === 'area')) return `<div style="min-height:${f.type === 'area' ? 44 : 22}px"></div>`;
   if (f.type === 'agree') return opt('동의함', val === 'yes') + opt('동의하지 않음', val === 'no');
   if (f.type === 'confirm') return opt('확인함', !!val);
   if (f.type === 'radio') return (f.options || []).map((o) => opt(o, val === o)).join('');
@@ -224,12 +232,12 @@ function formAnswer(f, val) {
 }
 
 const childRow = (base) => `<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px"><tr>
-    <th style="${TH};width:13%">영유아명</th><td style="${TD}"><b>${esc(base.child)}</b> (${esc(base.gender || '')})</td>
+    <th style="${TH};width:13%">영유아명</th><td style="${TD}"><b>${esc(base.child)}</b> ${BLANK ? '' : `(${esc(base.gender || '')})`}</td>
     <th style="${TH};width:13%">생년월일</th><td style="${TD}">${esc(base.birth || '')}</td>
     <th style="${TH};width:9%">반</th><td style="${TD}">${esc(base.cls || '')}</td></tr></table>`;
 
 function genericForm({ inst, base, doc, v }) {
-  const fields = fieldsOf(doc, inst, v)
+  const fields = fieldsFor(doc, inst, v)
     .map((f) => `<tr><th style="${TH};text-align:left;width:34%;font-weight:600;color:#33405a">${esc(f.label)}</th><td style="${TD};line-height:1.9">${formAnswer(f, v[f.k])}</td></tr>`)
     .join('');
   return `${childRow(base)}
@@ -283,7 +291,7 @@ function recordFormA({ inst, base, v }) {
       <tr><th style="${TH}">세부 내역</th><td style="${TD};font-size:11.5px;color:#4a5263">예방접종도우미(nip.kdca.go.kr) 예방접종증명서를 받아 어린이집에서 접종차수·일자·기관을 옮겨 적습니다(BCG·HepB·DTaP·IPV·Hib·MMR·Var·JEV·Flu·HepA·PCV 등).</td></tr></table>
     <div style="font-weight:800;color:${C.navy};margin:14px 0 6px">6. 병력기록</div>
     <table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr><th style="${TH};width:30%">병명</th><th style="${TH}">질병발생 연월일 및 질병의 정도 (입소 전)</th></tr>
-      ${ill.length ? ill.map((r) => `<tr><td style="${TD}">${esc(r.name || '')}</td><td style="${TD}">${esc(r.when || '')}</td></tr>`).join('') : `<tr><td colspan="2" style="${TD};color:#9aa1ad;text-align:center">${v.ill === '없음' ? '없음' : ''}</td></tr>`}
+      ${BLANK ? Array.from({ length: 3 }, () => `<tr><td style="${TD};height:24px"></td><td style="${TD}"></td></tr>`).join('') : ill.length ? ill.map((r) => `<tr><td style="${TD}">${esc(r.name || '')}</td><td style="${TD}">${esc(r.when || '')}</td></tr>`).join('') : `<tr><td colspan="2" style="${TD};color:#9aa1ad;text-align:center">${v.ill === '없음' ? '없음' : ''}</td></tr>`}
     </table>
     <p style="font-size:11.5px;color:${C.mute};margin:10px 0 0">※ 2. 기본생활습관 및 발달상황, 3. 출결상황, 5. 건강진단, 7. 신체발달상황은 다음 쪽 「어린이집 기록란」에 선생님이 기록합니다.</p>`;
 }
@@ -364,5 +372,23 @@ export async function makeConsentPdf({ inst, base, docs, ans, signs, at, id, sum
     return pdf.output('blob');
   } finally {
     host.remove();
+  }
+}
+
+// 인쇄용 빈 양식 쪽들(html 배열) — 원장님이 고친 글·뺀 문서가 그대로 반영된 docs를 받는다
+export function blankFormPages({ inst, docs }) {
+  BLANK = true;
+  try {
+    const total = docs.reduce((n, d) => n + pagesOf(d), 0);
+    const base = { child: '', gender: '', birth: '', cls: '', parent: '', relation: '', phone: '', addr: '', em1: {}, em2: {} };
+    const pages = [];
+    let p = 1;
+    docs.forEach((doc, i) => {
+      pages.push(...docPages({ inst, base, doc, v: {}, sign: '', at: '', no: i + 1, startPage: p, total, id: '' }));
+      p += pagesOf(doc);
+    });
+    return pages;
+  } finally {
+    BLANK = false;
   }
 }
