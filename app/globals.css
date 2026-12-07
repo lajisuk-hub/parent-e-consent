@@ -227,6 +227,13 @@ h3.ed { margin: 0; font-size: 19px; }
 }
 
 /* 운영안내서 사이트에서 넘어왔을 때만 보이는 홈 단추 (12-07) */
-.oghome{background:#1d4e89;padding:7px 14px;text-align:left}
+.oghome{background:#1d4e89;padding:7px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .oghome a{display:inline-block;background:#fff;color:#1d4e89;font-weight:800;font-size:14px;padding:5px 13px;border-radius:20px;text-decoration:none}
 @media print{.oghome{display:none!important}}
+.oghome .oghow{background:#ffd54a;color:#3a2b00;border:0;font-weight:800;font-size:14px;padding:6px 14px;border-radius:20px;cursor:pointer}
+.oghow-pop{position:fixed;inset:0;background:rgba(20,30,50,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px}
+.oghow-in{background:#fff;border-radius:16px;padding:16px;width:820px;max-width:100%}
+.oghow-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:17px}
+.oghow-top button{border:0;background:#eef1f6;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}
+.oghow-in video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+.oghow-in p{margin:10px 0 0;font-size:13.5px;color:#666}
