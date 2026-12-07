@@ -1,4 +1,5 @@
 import './globals.css';
+import OgHomeBar from './components/OgHomeBar.js';
 
 export const metadata = {
   title: '입소서류 전자 동의서',
@@ -12,7 +13,10 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
       </head>
-      <body>{children}</body>
+      <body>
+        <OgHomeBar />
+        {children}
+      </body>
     </html>
   );
 }
