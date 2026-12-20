@@ -279,7 +279,7 @@ function recordFormA({ inst, base, v }) {
   return `<div style="font-weight:800;color:${C.navy};margin:2px 0 6px">1. 인적사항</div>
     <table style="width:100%;border-collapse:collapse;font-size:12.5px">
       <tr><th style="${TH};width:16%">어린이집명</th><td colspan="3" style="${TD}">${esc(inst.center)}</td></tr>
-      <tr><th style="${TH}">이름</th><td style="${TD}">(한글) <b>${esc(base.child)}</b>&nbsp;&nbsp; (한자) ${esc(v.hanja || '')}</td><th style="${TH};width:13%">성별</th><td style="${TD}">${opt('남', base.gender === '남')}${opt('여', base.gender === '여')}</td></tr>
+      <tr><th style="${TH}">이름</th><td style="${TD}"><b>${esc(base.child)}</b></td><th style="${TH};width:13%">성별</th><td style="${TD}">${opt('남', base.gender === '남')}${opt('여', base.gender === '여')}</td></tr>
       <tr><th style="${TH}">생년월일</th><td style="${TD}">${esc(base.birth)}</td><th style="${TH}">입·퇴소일</th><td style="${TD}">입소 ${esc(v.enter || '')}<br/>퇴소</td></tr>
       <tr><th style="${TH}">주소</th><td style="${TD}">${esc(base.addr)}</td><th style="${TH}">혈액형</th><td style="${TD}">${esc(v.blood || '')}</td></tr>
       <tr><th rowspan="3" style="${TH}">보호자</th><td colspan="3" style="${TD}"><span style="color:${C.mute}">부</span>&nbsp; ${esc(v.father || '')}</td></tr>

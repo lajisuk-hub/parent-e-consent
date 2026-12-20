@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "parent-e-consent", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4630 }
+  ]
+}

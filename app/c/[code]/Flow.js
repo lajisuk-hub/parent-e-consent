@@ -20,7 +20,7 @@ function baseProblem(b) {
 }
 
 export default function Flow({ code }) {
-  const [inst, setInst] = useState(null);
+  const [rawInst, setInst] = useState(null);
   const [local, setLocal] = useState(false);
   const [err, setErr] = useState('');
   const [step, setStep] = useState('cover'); // cover · base · 0..n-1 · review · done
@@ -34,6 +34,8 @@ export default function Flow({ code }) {
   const [busy, setBusy] = useState('');
   const [result, setResult] = useState(null);
   const loaded = useRef(false);
+  // 아이 반을 얹어 두면 특별활동이 그 반 것만 보인다
+  const inst = useMemo(() => (rawInst ? { ...rawInst, kidCls: base.cls } : null), [rawInst, base.cls]);
   const KEY = 'econsent.' + code;
 
   useEffect(() => {

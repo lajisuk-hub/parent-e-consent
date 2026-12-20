@@ -1,5 +1,6 @@
 // 기관 설정의 기본값과 정리(서버·화면 공용)
 import { cleanCustom } from './custom';
+import { PHOTO_IDS } from './docs';
 
 export const DEFAULT_SETTINGS = {
   center: '',
@@ -14,7 +15,7 @@ export const DEFAULT_SETTINGS = {
   hospital: '',
   vehicle: false,
   special: [
-    { name: '', content: '', times: '', day: '', time: '', cost: '' },
+    { name: '', cls: '', content: '', times: '', day: '', time: '', cost: '' },
   ],
   fees: [
     { item: '입학금', amount: '', note: '최초 1회, 피복류 및 가방' },
@@ -22,7 +23,7 @@ export const DEFAULT_SETTINGS = {
     { item: '현장학습비', amount: '', note: '초청·외부 체험학습 참여비, 차량비 등' },
     { item: '특별활동비', amount: '', note: '참여하는 특별활동만' },
   ],
-  photoUses: ['kids', 'material', 'sns', 'contest'],
+  photoUses: ['kids', 'supervision', 'contest', 'material', 'sns'],
   off: [],
 };
 
@@ -48,9 +49,9 @@ export function cleanSettings(raw = {}) {
     basicEnd: time(raw.basicEnd, d.basicEnd),
     hospital: str(raw.hospital, 80),
     vehicle: Boolean(raw.vehicle),
-    special: rows(raw.special, ['name', 'content', 'times', 'day', 'time', 'cost'], 10),
+    special: rows(raw.special, ['name', 'cls', 'content', 'times', 'day', 'time', 'cost'], 10),
     fees: rows(raw.fees, ['item', 'amount', 'note'], 12),
-    photoUses: (Array.isArray(raw.photoUses) ? raw.photoUses : []).filter((x) => ['kids', 'material', 'sns', 'contest'].includes(x)),
+    photoUses: (Array.isArray(raw.photoUses) ? raw.photoUses : []).filter((x) => PHOTO_IDS.includes(x)),
     off: (Array.isArray(raw.off) ? raw.off : []).map((x) => str(x, 30)).slice(0, 30),
   };
   // 고친 글은 보낸 때만 바꾼다(설정만 고칠 땐 예전 고친 글을 그대로 둔다)

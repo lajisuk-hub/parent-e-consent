@@ -96,9 +96,9 @@ export default function SettingsForm({ initial, initialEmail = '', onSave, saveL
 
       <section className="card">
         <div className="sec">🎨 3. 특별활동</div>
-        <p className="sub">부모님 화면의 「특별활동 참여 동의」에 표로 나와요. 운영하지 않으면 비워 두세요.</p>
+        <p className="sub">부모님 화면의 「특별활동 참여 동의」에 표로 나와요. 운영하지 않으면 비워 두세요. 「대상 반」에 <b>만3~5세</b>·<b>햇살반, 별반</b>처럼 적으면 그 반 아이의 부모님께만 보여요(비우면 모든 반).</p>
         <RowsEditor
-          cols={[{ k: 'name', label: '명칭', w: '18%' }, { k: 'content', label: '내용' }, { k: 'times', label: '주/월 횟수', w: '13%' }, { k: 'day', label: '요일', w: '10%' }, { k: 'time', label: '시간', w: '14%' }, { k: 'cost', label: '비용(원)', w: '13%' }]}
+          cols={[{ k: 'name', label: '명칭', w: '15%' }, { k: 'cls', label: '대상 반', w: '14%' }, { k: 'content', label: '내용' }, { k: 'times', label: '주/월 횟수', w: '11%' }, { k: 'day', label: '요일', w: '9%' }, { k: 'time', label: '시간', w: '12%' }, { k: 'cost', label: '비용(원)', w: '11%' }]}
           rows={s.special || []}
           onChange={(r) => up('special', r)}
           addLabel="특별활동 추가"
